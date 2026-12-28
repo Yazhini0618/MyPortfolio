@@ -94,7 +94,7 @@ span {
 }
 
 
-/* ABOUT HERO */
+/* ABOUT HERO*/
 
 .about-hero {
     text-align: center;
@@ -120,13 +120,12 @@ span {
 }
 
 
-/* ABOUT CONTENT*/
+/* ABOUT CONTENT */
 
 .about-container {
     max-width: 1200px;
     margin: auto;
     padding: 30px 8% 100px;
-
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     align-items: center;
@@ -134,7 +133,9 @@ span {
 }
 
 
-/* PROFILE IMAGE */
+/* =========================
+   PROFILE IMAGE
+========================= */
 
 .about-image {
     height: 430px;
@@ -173,14 +174,20 @@ span {
     background: #202035;
     border: 1px solid rgba(255,255,255,0.1);
     font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.image-tag span {
-    margin-right: 8px;
+.image-tag svg {
+    width: 15px;
+    height: 15px;
+    color: var(--light-purple);
+    flex-shrink: 0;
 }
 
 
-/* INTRODUCTION */
+/*INTRODUCTION*/
 
 .intro-label {
     color: var(--light-purple);
@@ -244,13 +251,11 @@ span {
 
 .details-grid {
     max-width: 1100px;
-    margin: auto;
+    margin: 15px auto 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
-
 
 .detail-card {
     padding: 30px;
@@ -263,11 +268,28 @@ span {
 .detail-card:hover {
     transform: translateY(-6px);
     border-color: var(--purple);
+    box-shadow: 0 10px 30px rgba(139,92,246,0.08);
 }
 
+
+/* CARD ICONS */
+
 .card-icon {
-    font-size: 30px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 15px;
+    border-radius: 12px;
+    background: rgba(139,92,246,0.15);
+    color: var(--light-purple);
+}
+
+.card-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.8;
 }
 
 .detail-card h3 {
@@ -278,7 +300,14 @@ span {
 .detail-card h4 {
     color: var(--light-purple);
     font-size: 14px;
+    line-height: 1.7;
     margin-bottom: 10px;
+}
+
+.detail-card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
 .detail-card ul {
@@ -290,8 +319,8 @@ span {
 .detail-card li {
     color: var(--gray);
     font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 3px;
+    line-height: 1.8;
+    margin-bottom: 5px;
 }
 
 .detail-card li::before {
@@ -310,9 +339,7 @@ span {
 }
 
 
-/* =========================
-   QUOTE SECTION
-========================= */
+/* QUOTE SECTION*/
 
 .quote-section {
     padding: 80px 8%;
@@ -324,14 +351,12 @@ span {
     text-align: center;
     padding: 60px 25px;
     border-radius: 20px;
-
     background: linear-gradient(
         135deg,
         #21163E,
         #151525,
         #301A52
     );
-
     border: 1px solid rgba(139,92,246,0.3);
 }
 
@@ -348,12 +373,11 @@ span {
 .quote-card p {
     color: var(--gray);
     font-size: 13px;
+    line-height: 1.8;
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER*/
 
 .footer {
     padding: 30px 8%;
@@ -370,7 +394,7 @@ span {
 }
 
 
-/* RESPONSIVE DESIGN */
+/* RESPONSIVE DESIGN*/
 
 @media (max-width: 900px) {
 
@@ -383,11 +407,18 @@ span {
         text-align: center;
     }
 
+    .about-image {
+        max-width: 400px;
+        width: 100%;
+        margin: auto;
+    }
+
     .details-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
+
 
 @media (max-width: 600px) {
 
@@ -414,8 +445,17 @@ span {
         padding: 9px 13px;
     }
 
+    .about-hero {
+        padding: 60px 15px 45px;
+    }
+
     .about-hero h1 {
         font-size: 40px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        line-height: 1.8;
     }
 
     .about-container {
@@ -431,12 +471,38 @@ span {
         height: 300px;
     }
 
+    .image-tag {
+        left: 5px;
+        bottom: 0;
+    }
+
     .about-content h2 {
         font-size: 27px;
     }
 
+    .details-section {
+        padding: 55px 6% 70px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
     .details-grid {
         grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .detail-card {
+        padding: 25px;
+    }
+
+    .quote-section {
+        padding: 55px 6%;
+    }
+
+    .quote-card {
+        padding: 45px 20px;
     }
 
     .quote-card h2 {

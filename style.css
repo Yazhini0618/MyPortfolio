@@ -416,3 +416,172 @@ body {
     }
 
 }
+
+/* PREMIUM PURPLE PARTICLE NETWORK BACKGROUND*/
+
+body {
+    background: #080711;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* Main background layer */
+
+.network-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(35, 8, 55, 0.35),
+            transparent 70%
+        ),
+        #080711;
+}
+
+/* Purple network connecting lines */
+
+.network-particles {
+    position: absolute;
+    inset: -5%;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 650'%3E%3Cg fill='none' stroke='%23a000ff' stroke-width='0.8' opacity='0.38'%3E%3Cpath d='M40 100 L150 70 L250 180 L350 90 L470 150 L570 60 L700 130 L810 50 L950 130 M150 70 L180 260 L250 180 L350 300 L470 150 L500 340 L650 260 L700 130 L850 300 L950 130 M40 100 L100 350 L180 260 L350 300 L400 480 L500 340 L650 420 L650 260 L850 300 L950 450 M100 350 L230 500 L400 480 L500 550 L650 420 L800 520 L950 450 M250 180 L350 90 L400 10 M470 150 L570 250 L650 260 M350 300 L570 250 L650 420 M700 130 L750 20 L810 50 M850 300 L900 200 L950 450'/%3E%3C/g%3E%3Cg fill='%23d000ff'%3E%3Ccircle cx='40' cy='100' r='3'/%3E%3Ccircle cx='150' cy='70' r='2.5'/%3E%3Ccircle cx='250' cy='180' r='4'/%3E%3Ccircle cx='350' cy='90' r='2'/%3E%3Ccircle cx='470' cy='150' r='3'/%3E%3Ccircle cx='570' cy='60' r='2.5'/%3E%3Ccircle cx='700' cy='130' r='3'/%3E%3Ccircle cx='810' cy='50' r='3'/%3E%3Ccircle cx='950' cy='130' r='2.5'/%3E%3Ccircle cx='180' cy='260' r='3'/%3E%3Ccircle cx='350' cy='300' r='3'/%3E%3Ccircle cx='500' cy='340' r='3.5'/%3E%3Ccircle cx='650' cy='260' r='3'/%3E%3Ccircle cx='850' cy='300' r='3'/%3E%3Ccircle cx='100' cy='350' r='2.5'/%3E%3Ccircle cx='400' cy='480' r='3'/%3E%3Ccircle cx='650' cy='420' r='3'/%3E%3Ccircle cx='800' cy='520' r='2.5'/%3E%3Ccircle cx='950' cy='450' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-size: 1000px 650px;
+    background-position: center;
+    background-repeat: repeat;
+
+    opacity: 0.65;
+
+    animation: networkDrift 35s linear infinite;
+}
+
+/* Soft purple atmospheric glow */
+
+.network-glow {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 25% 30%,
+            rgba(170, 0, 255, 0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 75% 65%,
+            rgba(100, 0, 200, 0.12),
+            transparent 35%
+        );
+
+    animation: glowPulse 7s ease-in-out infinite alternate;
+}
+
+/* Additional glowing particles */
+
+.network-background::before,
+.network-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, #d000ff 0 2px, transparent 3px),
+        radial-gradient(circle, #a855f7 0 2px, transparent 3px),
+        radial-gradient(circle, #e879f9 0 1.5px, transparent 3px),
+        radial-gradient(circle, #8b5cf6 0 2px, transparent 3px);
+
+    background-size:
+        190px 170px,
+        260px 230px,
+        310px 270px,
+        220px 200px;
+
+    background-position:
+        20px 40px,
+        100px 120px,
+        180px 50px,
+        60px 200px;
+
+    opacity: 0.55;
+
+    animation: particleMove 18s ease-in-out infinite alternate;
+}
+
+.network-background::after {
+    opacity: 0.3;
+    filter: blur(3px);
+    animation-duration: 25s;
+    animation-direction: alternate-reverse;
+}
+
+/* Background animations */
+
+@keyframes networkDrift {
+    from {
+        background-position: center center;
+    }
+
+    to {
+        background-position: 120px 80px;
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes particleMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(25px, -35px);
+    }
+}
+
+/* Keep portfolio content above background */
+
+.header,
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive background */
+
+@media (max-width: 600px) {
+    .network-particles {
+        background-size: 650px 450px;
+        opacity: 0.45;
+    }
+
+    .network-glow {
+        opacity: 0.6;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .network-particles,
+    .network-glow,
+    .network-background::before,
+    .network-background::after {
+        animation: none;
+    }
+}
+

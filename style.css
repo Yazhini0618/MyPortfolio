@@ -421,10 +421,11 @@ body {
 
     .experience-card {
         position:absolute;
-        right: -10px;
-        top:15px;
+        right: -20px;
+        top:-25px;
         left: auto;
         bottom: auto;
+        width: 180px;
         z-index: 4;
 
     }

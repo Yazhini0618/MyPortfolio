@@ -317,9 +317,10 @@ body {
 
 .experience-card {
     position: absolute;
-    right: -20px;
+    right: -80px;
     top: 55px;
     z-index: 3;
+    bottom:75%;
 
     padding: 15px 18px;
     background: #1B1B2D;
@@ -420,10 +421,10 @@ body {
 
     .experience-card {
         position:absolute;
-        right: -25px;
-        top: 0;
+        right: 30px;
+        top: auto;
         left: auto;
-        bottom: auto;
+        bottom: 5px;
         z-index: 4;
 
     }

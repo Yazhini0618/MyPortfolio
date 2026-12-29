@@ -272,8 +272,9 @@ body {
 
 .floating-card {
     position: absolute;
-    right: -50px;
-    top: 0;
+    left: -25px;
+    top: 73%;
+    bottom:auto;
     z-index: 2;
 
     display: flex;
@@ -407,7 +408,7 @@ body {
 
     .floating-card {
         position: absolute;
-        left: -100px;
+        left: -20px;
         right: auto;
         top: auto;
         bottom: 15px;

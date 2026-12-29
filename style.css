@@ -271,7 +271,7 @@ body {
 /* FLOATING CARD */
 
 .floating-card {
-    position: absolute;
+    position:absolute;
     left: -25px;
     top: 72.5%;
     bottom:auto;

@@ -273,7 +273,7 @@ body {
 .floating-card {
     position: absolute;
     left: -25px;
-    top: 73%;
+    top: 72.5%;
     bottom:auto;
     z-index: 2;
 

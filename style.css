@@ -432,6 +432,78 @@ body {
 
 }
 
+
+/* HERO BUTTON ALIGNMENT */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* RESUME BUTTON */
+
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.resume-btn i {
+    width: 17px;
+    height: 17px;
+}
+
+.resume-btn:hover {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    transform: translateY(-3px);
+}
+
+/* DOWNLOAD BUTTON */
+
+.resume-download {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+}
+
+.resume-download:hover {
+    background: #7041d8;
+    border-color: #7041d8;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .resume-btn {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+}
+
+
 /* PREMIUM PURPLE PARTICLE NETWORK BACKGROUND*/
 
 body {

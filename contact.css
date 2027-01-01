@@ -298,6 +298,48 @@ footer {
 }
 
 
+
+.success-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 5, 15, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 99999;
+    padding: 20px;
+}
+
+.success-overlay:target {
+    display: flex;
+}
+
+.success-modal {
+    max-width: 420px;
+    width: 100%;
+    padding: 40px 30px;
+    background: #151329;
+    border: 1px solid #a855f7;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.popup-close {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 40px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #8b5cf6, #c026d3);
+    color: white;
+    text-decoration: none;
+}
+.success-overlay:target {
+    display: flex;
+}
+
+
+
 /* Responsive Design */
 @media (max-width: 900px) {
 
